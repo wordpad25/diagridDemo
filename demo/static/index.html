@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>Migration Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/console.css">
+  <script src="/static/workflow-graph.js" defer></script>
+  <script src="/static/probes.js" defer></script>
+  <script src="/static/console.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#run-controls">Skip to controls</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <h1>Migration console</h1>
+      <span id="engine">Connecting…</span>
+      <a id="console-link" href="https://catalyst.diagrid.io/" target="_blank" rel="noopener noreferrer">Open Diagrid <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="run-controls" aria-label="Run controls">
+      <div class="run-line">
+        <button type="button" id="action" disabled>Start migration</button>
+        <div id="run-identity">
+          <span id="instance-label">Run</span> <code id="run-id" translate="no">—</code>
+          <span>Workflow <strong id="workflow">Ready</strong></span>
+          <span>Worker <strong id="worker">—</strong></span>
+        </div>
+      </div>
+      <p id="stage-block" aria-live="polite"><strong id="stage-title">Ready</strong> <span id="stage"></span></p>
+      <p id="error" role="alert" hidden></p>
+      <dl class="probe-metrics" aria-label="Browser probe results">
+        <div><dt>Probes</dt><dd id="probe-state">Idle</dd></div>
+        <div><dt>Requests</dt><dd id="requests">0</dd></div>
+        <div><dt>200 ×</dt><dd id="accepted">0</dd></div>
+        <div><dt>503 ×</dt><dd id="failures">0</dd></div>
+        <div><dt>Latest HTTP</dt><dd id="latest-http">—</dd></div>
+        <div id="orders-metric" hidden><dt>Orders reconciled</dt><dd id="orders">—</dd></div>
+        <div id="recovery-proof-metric" hidden><dt>Route removal</dt><dd id="recovery-proof">—</dd></div>
+      </dl>
+    </section>
+
+    <section id="region-map" aria-labelledby="topology-title">
+      <h2 id="topology-title">Routing</h2>
+      <ul id="regions" class="regions"></ul>
+    </section>
+
+    <section id="dependency-map" aria-labelledby="dependency-title">
+      <div class="panel-heading">
+        <h2 id="dependency-title">Dependencies</h2>
+        <div id="dependency-episode" aria-live="polite">
+          <span id="episode-label">Ready</span>
+          <span id="episode-destination" hidden></span>
+          <span id="episode-counts"></span>
+        </div>
+      </div>
+      <p id="dependency-caption">Arrows point from prerequisites to dependent tasks.</p>
+      <div id="workflow-graph" class="workflow-graph">
+        <canvas id="workflow-arrows" aria-hidden="true"></canvas>
+        <div id="workflow-nodes" class="workflow-nodes" data-empty="true">
+          <p class="map-empty">No workflow graph.</p>
+        </div>
+      </div>
+      <div id="branch-links" class="branch-links" aria-label="Diagrid branch executions" hidden></div>
+    </section>
+
+    <details id="run-details">
+      <summary>Run details</summary>
+      <div class="details-toolbar">
+        <p>Started <time id="run-start">—</time></p>
+        <p>Worker boot <code id="boot-id" translate="no">—</code></p>
+        <a id="trace-link" target="_blank" rel="noopener noreferrer" hidden>Nasiko trace ↗</a>
+        <label id="variant-label" hidden><input id="variant" name="variant" type="checkbox" autocomplete="off"> Use alternate capacity fixture</label>
+      </div>
+      <div class="detail-grid">
+        <section aria-labelledby="assets-title">
+          <h2 id="assets-title">Plan and assets</h2>
+          <div id="decision"></div>
+          <div id="assets" class="asset-groups"></div>
+        </section>
+        <section aria-labelledby="timeline-title">
+          <h2 id="timeline-title">Events</h2>
+          <ol id="events" class="events"></ol>
+        </section>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
